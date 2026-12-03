@@ -4,7 +4,12 @@ export const openApiSpec = {
     title: "API del Salón de Estudio Colaborativo",
     version: "1.0.0",
     description:
-      "API REST del Salón de Estudio Colaborativo en Tiempo Real. El frontend accede a los datos solo a través de esta API.",
+      "API REST del Salón de Estudio Colaborativo en Tiempo Real. El frontend accede a los datos solo a través de esta API.\n\n" +
+      "**Tiempo real y videollamada (Sprint 4).** El chat y la videollamada no usan estas rutas REST: van por Socket.IO en el servidor backend-realtime " +
+      "(https://salon-estudio-realtime.onrender.com), que se conecta con el mismo ID token de Firebase. " +
+      "Eventos de la videollamada (señalización WebRTC): rtc:config, rtc:unirse, rtc:salir, rtc:estado, rtc:oferta, rtc:respuesta, rtc:candidato (del cliente) " +
+      "y rtc:entro, rtc:salio, rtc:estado, rtc:oferta, rtc:respuesta, rtc:candidato (del servidor). " +
+      "El detalle de cada evento está en docs/eventos-tiempo-real.md del repositorio backend-realtime.",
   },
   servers: [{ url: "/", description: "Servidor actual" }],
   tags: [

@@ -19,6 +19,12 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
        #Desde TS-02 el servidor de tiempo real verifica el token y usa Firestore: necesita la misma cuenta de servicio.
       FIREBASE_SERVICE_ACCOUNT: /run/secrets/firebase-service-account.json
+      # Sprint 4 (WebRTC): servidores STUN/TURN para la videollamada.
+      STUN_URLS: ${STUN_URLS:-stun:stun.l.google.com:19302}
+      TURN_URLS: ${TURN_URLS:-}
+      TURN_USERNAME: ${TURN_USERNAME:-}
+      TURN_CREDENTIAL: ${TURN_CREDENTIAL:-}
+      RTC_MAX_PARTICIPANTES: ${RTC_MAX_PARTICIPANTES:-6}
     volumes:
       - ${FIREBASE_KEY_PATH}:/run/secrets/firebase-service-account.json:ro
 
