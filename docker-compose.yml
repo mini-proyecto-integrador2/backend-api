@@ -17,7 +17,7 @@ services:
     environment:
       PORT: 4000
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
-       #Desde TS-02 el servidor de tiempo real verifica el token y usa Firestore: necesita la misma cuenta de servicio.
+      # Desde TS-02 el servidor de tiempo real verifica el token y usa Firestore: necesita la misma cuenta de servicio.
       FIREBASE_SERVICE_ACCOUNT: /run/secrets/firebase-service-account.json
       # Sprint 4 (WebRTC): servidores STUN/TURN para la videollamada.
       STUN_URLS: ${STUN_URLS:-stun:stun.l.google.com:19302}
@@ -31,9 +31,18 @@ services:
   frontend:
     build:
       context: ../frontend
+      # Sprint 5: el frontend necesita también el servidor de tiempo real y la configuración web de Firebase.
       args:
         VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+        VITE_REALTIME_URL: ${VITE_REALTIME_URL:-http://localhost:4000}
+        VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY}
+        VITE_FIREBASE_AUTH_DOMAIN: ${VITE_FIREBASE_AUTH_DOMAIN}
+        VITE_FIREBASE_PROJECT_ID: ${VITE_FIREBASE_PROJECT_ID}
+        VITE_FIREBASE_STORAGE_BUCKET: ${VITE_FIREBASE_STORAGE_BUCKET}
+        VITE_FIREBASE_MESSAGING_SENDER_ID: ${VITE_FIREBASE_MESSAGING_SENDER_ID}
+        VITE_FIREBASE_APP_ID: ${VITE_FIREBASE_APP_ID}
     ports:
       - "5173:80"
     depends_on:
       - api
+      - realtime
