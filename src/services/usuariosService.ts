@@ -111,10 +111,11 @@ export async function crearPerfilGoogle(usuario: UsuarioAutenticado, body: any):
   const username = texto(body?.username);
   if (!RE_USERNAME.test(username)) validacion({ username: MSG.username });
 
-  // Avatar elegido en el frontend (A, B, C o D). Si no viene o no es válido, se usa 'A'.
-  const AVATARES_VALIDOS = ["A", "B", "C", "D"];
+  // Avatar elegido en el frontend: los antiguos (A, B, C, D) o «estilo-tono» (por ejemplo m1-t4:
+  // estilos m1–m3 y h1–h3, tonos t1–t5). Si no viene o no es válido, se usa 'A'.
+  const RE_AVATAR = /^([ABCD]|[mh][1-3]-t[1-5])$/;
   const avatarSolicitado = texto(body?.avatar);
-  const avatar = AVATARES_VALIDOS.includes(avatarSolicitado) ? avatarSolicitado : "A";
+  const avatar = RE_AVATAR.test(avatarSolicitado) ? avatarSolicitado : "A";
 
   const partes = (usuario.nombre ?? "").trim().split(/\s+/).filter(Boolean);
   const apellidos = partes.length > 1 ? partes[partes.length - 1] : "";
